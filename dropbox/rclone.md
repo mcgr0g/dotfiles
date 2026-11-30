@@ -1,4 +1,7 @@
-rclone + systemd service
+# Linux: старый rclone bisync через systemd
+
+Это конфигурация старой реплики `~/Documents/kee` ↔ `dropbox:Apps/KeeWeb`. Не запускай команды инициализации или `--resync` на действующей реплике ради миграции. Новая схема использует отдельные пути и описана в [unix.md](unix.md); старый macOS LaunchAgent — в [rclone-macos.md](rclone-macos.md).
+
 ```bash
 rclone config
 rclone lsd dropbox:Apps
@@ -67,4 +70,4 @@ journalctl --user -u rclone-keepass.service -n 20
 cat ~/.local/log/rclone-keepass.log
 
 # sudo loginctl enable-linger $USER
-``` bash
+```

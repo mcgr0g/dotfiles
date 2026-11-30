@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+
+# KeePassXC started from a desktop launcher may not inherit the terminal PATH.
+PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/snap/bin${PATH:+:$PATH}"
+export PATH
+
+if [ "$#" -ne 3 ] || [ -z "$2" ] || [ -z "$3" ]; then
+    printf 'Usage: %s download|upload TEMP_DATABASE REMOTE_DATABASE\n' "$0" >&2
+    exit 2
+fi
+
+case "$1" in
+    download)
+        exec rclone copyto --checksum -- "$3" "$2"
+        ;;
+    upload)
+        if [ ! -f "$2" ] || [ ! -s "$2" ]; then
+            printf 'Missing or empty merged database: %s\n' "$2" >&2
+            exit 1
+        fi
+        exec rclone copyto --checksum -- "$2" "$3"
+        ;;
+    *)
+        printf 'Unknown operation: %s\n' "$1" >&2
+        exit 2
+        ;;
+esac
