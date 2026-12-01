@@ -1,5 +1,6 @@
 [settings]
 npm.package_manager = "bun"
+python.github_attestations = false
 
 [tools]
 go = "1.26.4"
