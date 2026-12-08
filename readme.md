@@ -49,3 +49,9 @@ install [core](https://github.com/blopker/codebook) and [plugin](https://zed.dev
 mkdir -p ~/.config/codebook
 ln -s ~/.dotfiles/codebook/codebook.toml ~/.config/codebook/codebook.toml
 ```
+
+## rust
+```
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path && echo '. "$HOME/.cargo/env"' >> ~/.zshenv
+zsh -c 'which cargo && rustc --version'
+```
